@@ -12,7 +12,7 @@ static bool wasIwdgReset;
 
 void Watchdog_Init(IWDG_HandleTypeDef* iwdgValue, TIM_HandleTypeDef* htim) {
     iwdg = iwdgValue;
-    htim3 - htim;
+    htim3 = htim;
 
     __HAL_DBGMCU_FREEZE_IWDG();
     __HAL_DBGMCU_FREEZE_TIM2();
