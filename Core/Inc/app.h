@@ -6,6 +6,7 @@
 
 typedef struct {
     IWDG_HandleTypeDef* Watch_Dog_Counter;
+    TIM_HandleTypeDef* htim;
 } AppParams;
 
 

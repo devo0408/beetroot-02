@@ -11,14 +11,15 @@
 static void App_Init(AppParams appParams)
 {
   Watchdog_CheckResetCause();
-  Watchdog_Init(appParams.Watch_Dog_Counter);
+  Watchdog_Init(appParams.Watch_Dog_Counter, appParams.htim);
+  Watchdog_StartKicker();
 }
 
 static void App_Superloop(void)
 {
   while (1)
   {
-    Watchdog_Kick();
+    __WFI();
   }
 }
 
@@ -26,4 +27,12 @@ void App_Main(AppParams appParams)
 {
   App_Init(appParams);
   App_Superloop();
+}
+
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  if (htim->Instance == TIM3)
+  {
+    Watchdog_OnTick();
+  }
 }

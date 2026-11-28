@@ -100,7 +100,8 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   AppParams appParams = {
-    .Watch_Dog_Counter = &hiwdg
+    .Watch_Dog_Counter = &hiwdg,
+    .htim = &htim3
   };
 
   App_Main(appParams);
