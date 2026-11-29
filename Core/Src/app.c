@@ -24,7 +24,7 @@ static void App_Superloop(void)
 {
   while (1)
   {
-    __WFI();
+    __WFI(); // to reduce battery consuming
   }
 }
 
@@ -36,8 +36,20 @@ void App_Main(AppParams appParams)
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-  if (htim->Instance == TIM3)
+  if (htim->Instance == TIM2)
+  {
+    Fan_OnPeriod();
+  }
+  else if (htim->Instance == TIM3)
   {
     Watchdog_OnTick();
+  }
+}
+
+void HAL_TIM_PWM_PulseFinishedCallback(TIM_HandleTypeDef *htim)
+{
+  if (htim->Instance == TIM2 && htim->Channel == HAL_TIM_ACTIVE_CHANNEL_1)
+  {
+    Fan_OnCompare();
   }
 }

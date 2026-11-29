@@ -8,7 +8,7 @@
 static IWDG_HandleTypeDef* iwdg;
 static TIM_HandleTypeDef* htim3;
 
-static bool wasIwdgReset;
+static volatile bool wasIwdgReset;
 
 void Watchdog_Init(IWDG_HandleTypeDef* iwdgValue, TIM_HandleTypeDef* htim) {
     iwdg = iwdgValue;
