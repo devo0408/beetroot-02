@@ -52,11 +52,30 @@ bool Fan_Start()
     return true;
 }
 
-void Fan_Stop()
+void Fan_Stop(void)
 {
-    __HAL_TIM_DISABLE_IT(UPDATE);
-    HAL_TIM_PWM_Stop_IT(TIM_IT_CC1);
-    HAL_TIM_PWM_Stop(TIM_IT_CC2);
+    __HAL_TIM_DISABLE_IT(fan_htim2, TIM_IT_UPDATE);
+
+    HAL_TIM_PWM_Stop_IT(fan_htim2, TIM_CHANNEL_1);
+    HAL_TIM_PWM_Stop(fan_htim2, TIM_CHANNEL_2);
 
     state = FAN_IDLE;
+}
+
+void Fan_OnCompare(void)
+{
+    if (state == FAN_ON)
+    {
+        state = FAN_OFF;
+        offCount++;
+    }
+}
+
+void Fan_OnPeriod(void)
+{
+    if (state == FAN_OFF)
+    {
+        state = FAN_ON;
+        cycleCount++;
+    }
 }
