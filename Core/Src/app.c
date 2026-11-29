@@ -12,8 +12,11 @@
 static void App_Init(AppParams appParams)
 {
   Watchdog_CheckResetCause();
-  Watchdog_Init(appParams.Watch_Dog_Counter, appParams.htim);
+  Watchdog_Init(appParams.Watch_Dog_Counter, appParams.Watch_Dog_feed_htim);
+
+  Fan_Init(appParams.Fan_htim);
   Fan_Start();
+
   Watchdog_StartKicker();
 }
 

@@ -101,7 +101,8 @@ int main(void)
 
   AppParams appParams = {
     .Watch_Dog_Counter = &hiwdg,
-    .htim = &htim3
+    .Watch_Dog_feed_htim = &htim3,
+    .Fan_htim = &htim2
   };
 
   App_Main(appParams);

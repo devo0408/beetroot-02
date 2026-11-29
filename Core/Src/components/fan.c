@@ -7,20 +7,25 @@
 
 #include <stdbool.h>
 
-extern TIM_HandleTypeDef htim2;
+static  TIM_HandleTypeDef* fan_htim2;
 
-bool Fan_Start(void)
+void Fan_Init(TIM_HandleTypeDef* htim)
 {
-    __HAL_TIM_SET_COUNTER(&htim2, 0u);
+    fan_htim2 = htim;
+}
 
-    if (HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1) != HAL_OK)
+bool Fan_Start()
+{
+    __HAL_TIM_SET_COUNTER(fan_htim2, 0u);
+
+    if (HAL_TIM_PWM_Start(fan_htim2, TIM_CHANNEL_1) != HAL_OK)
     {
         return false;
     }
 
-    if (HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_2) != HAL_OK)
+    if (HAL_TIM_PWM_Start(fan_htim2, TIM_CHANNEL_2) != HAL_OK)
     {
-        (void)HAL_TIM_PWM_Stop(&htim2, TIM_CHANNEL_1);
+        (void)HAL_TIM_PWM_Stop(fan_htim2, TIM_CHANNEL_1);
         return false;
     }
 

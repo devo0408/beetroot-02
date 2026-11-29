@@ -7,6 +7,7 @@
 
 #include <stdbool.h>
 
-bool Fan_Start(void);
+void Fan_Init(TIM_HandleTypeDef* htim);
+bool Fan_Start();
 
 #endif //CLION_TEST_STM32_FAN_H
