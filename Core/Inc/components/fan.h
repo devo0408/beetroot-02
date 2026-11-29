@@ -20,6 +20,8 @@ bool Fan_Start();
 void Fan_Stop(void);
 FanState Fan_GetState(void);
 uint32_t Fan_GetCycleCount(void);
+void Fan_SetFault(void);
+bool Fan_IsHealthy(void);
 
 void Fan_OnCompare(void);
 void Fan_OnPeriod(void);

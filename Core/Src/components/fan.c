@@ -13,6 +13,8 @@ static volatile FanState state = FAN_IDLE;
 static volatile uint32_t cycleCount;
 static volatile uint32_t offCount;
 
+static uint32_t lastCnt;
+
 void Fan_Init(TIM_HandleTypeDef* htim)
 {
     fan_htim2 = htim;
@@ -78,4 +80,29 @@ void Fan_OnPeriod(void)
         state = FAN_ON;
         cycleCount++;
     }
+}
+
+FanState Fan_GetState(void)
+{
+    return state;
+}
+
+uint32_t Fan_GetCycleCount(void)
+{
+    return cycleCount;
+}
+
+void Fan_SetFault(void)
+{
+    state = FAN_FAULT;
+}
+
+bool Fan_IsHealthy(void)
+{
+    uint32_t cnt = fan_htim2->Instance->CNT;
+    bool running = (fan_htim2->Instance->CR1 & TIM_CR1_CEN) != 0u;
+    bool counting = cnt != lastCnt;
+    lastCnt = cnt;
+
+    return state != FAN_FAULT && running && counting;
 }
