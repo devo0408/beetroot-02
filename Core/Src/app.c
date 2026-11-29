@@ -6,12 +6,14 @@
   */
 #include "app.h"
 #include "main.h"
+#include "components/fan.h"
 #include "components/watchdog.h"
 
 static void App_Init(AppParams appParams)
 {
   Watchdog_CheckResetCause();
   Watchdog_Init(appParams.Watch_Dog_Counter, appParams.htim);
+  Fan_Start();
   Watchdog_StartKicker();
 }
 
